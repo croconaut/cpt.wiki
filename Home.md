@@ -11,5 +11,3 @@ Welcome to the CPT wiki! Here you will find some information about our P2P stack
 [[Future plans]]
 
 [[Other P2P stacks]]
-
-[[Example of usage]]
