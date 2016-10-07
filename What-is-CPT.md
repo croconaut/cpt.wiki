@@ -1,0 +1,7 @@
+**CPT** stands for "Croconaut Public Transport". It's a P2P framework / stack / library we started developing in March 2014 under the label [Croconaut](https://www.facebook.com/croconaut), as our attempt to make a startup out of it.
+
+The startup idea was based on very naive assumptions like "if we think really hard how to do it, then we will just hand it to an Android developer and he will implement it for us in three months" or that we actually don't need to know anything about the target platform (despite the fact we all had an IT background...).
+
+Another important fail was that we didn't realise there's plenty of [[other competing p2p stacks|Other-P2P-stacks]] with much better commercial and financial coverage than us. So around August 2014 it became clear we are really in no position to expect any fast success nor our money back and we switched into a "working during evenings, after our jobs which actually pay the bills" mode.
+
+However, while observing one failure after another, I ([Miro Kropacek](https://github.com/mikrosk)) did learn something, too. I'd jumped on the Android train, learnt all I could about Android and P2P networks and picked up the torch. For two consecutive years we have been making our way on two separate fronts -- one is *CPT* and the other one is [WiFON](https://github.com/croconaut/wifon). *WiFON* has been been on ruins of the *Croconaut Messenger* and another app we 
