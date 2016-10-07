@@ -24,6 +24,6 @@ This has several implications:
   * the peers still know about each other (via service discovery) so they know the IP addresses of each other
   * the peers can communicate via the Internet (more about this below)
 
-We choose the approach "under no circumstances it is allowed to disconnect the user from the Internet" deliberately, to keep user experience (annoyance ;)) as good as possible.
+We chose the "under no circumstances it is allowed to disconnect the user from the Internet" approach deliberately, to keep user experience (annoyance ;)) as good as possible.
 
-And as for why nobody else did it -- it's not so easy to debug. It took literally *years* to uncover every nuance in the Android WiFi framework and even today I can't say I understand everything. The main reason is that the whole framework is very fragile -- you can't deliberately mixing service discoveries, groups, connections ... all operations must be precisely aligned. So if *CPT* is worth anything, it's because this know-how.
+And as for why nobody else did it -- it's not so easy to debug. It took literally *years* to uncover every nuance in the Android WiFi framework and even today I can't say I understand everything. The main reason is that the whole framework is very fragile -- you can't deliberately mixing service discoveries, groups, connections ... all operations must be precisely aligned. So if *CPT* is worth anything, it's because of this know-how.
