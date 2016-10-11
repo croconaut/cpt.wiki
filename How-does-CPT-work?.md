@@ -20,9 +20,10 @@ This has several implications:
 
 * if peer has created a group, it can't connect to any other peer (unfortunately; this would allow creating true mesh networks without any disconnections. It's caused by the way the route table is updated -- 192.168.49.x netmask binds to the p2p network interface, which is used by the p2p group, as the first entry) but still can be connected to a local network
 
-* if two or more peers are connected to a local network, they can't connect to each other; there are two ways to work around this (*CPT* supports both of them in parallel but [it's not perfect](https://github.com/croconaut/cpt/issues/1)):
+* if two or more peers are connected to a local network, they can't connect to each other; there are three ways to work around this (*CPT* supports two of them in parallel but [it's not perfect](https://github.com/croconaut/cpt/issues/1)):
   * the peers still know about each other (via service discovery) so they know the IP addresses of each other
   * the peers can communicate via the Internet (more about this below)
+  * the peers would communicate via broadcasts on the local network (it was part of *CPT* some time ago but it has proven very unreliable, esp. when using [Network Service Discovery](https://developer.android.com/training/connect-devices-wirelessly/nsd.html), a lot of strange crashes)
 
 We chose the "under no circumstances it is allowed to disconnect the user from the Internet" approach deliberately, to keep user experience (annoyance ;)) as good as possible.
 
