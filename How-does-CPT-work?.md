@@ -23,7 +23,7 @@ This has several implications:
 * if two or more peers are connected to a local network, they can't connect to each other; there are three ways to work around this (*CPT* supports two of them in parallel but [it's not perfect](https://github.com/croconaut/cpt/issues/1)):
   * the peers still know about each other (via service discovery) so they know the IP addresses of each other
   * the peers can communicate via the Internet (more about this below)
-  * the peers would communicate via broadcasts on the local network (it was part of *CPT* some time ago but it has proven very unreliable, esp. when using [Network Service Discovery](https://developer.android.com/training/connect-devices-wirelessly/nsd.html), a lot of strange crashes)
+  * the peers would communicate via broadcasts on the local network (it was part of *CPT* some time ago but it has proven to be very unreliable, esp. when using [Network Service Discovery](https://developer.android.com/training/connect-devices-wirelessly/nsd.html), a lot of strange crashes and device reboots (!))
 
 We chose the "under no circumstances it is allowed to disconnect the user from the Internet" approach deliberately, to keep user experience (annoyance ;)) as good as possible.
 
