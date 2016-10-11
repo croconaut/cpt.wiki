@@ -3,5 +3,5 @@ Here's the list of other peer to peer technologies and/or apps available. You'll
 * [Open Garden](http://www.opengarden.com/) and their [FireChat](http://www.opengarden.com/firechat.html)
 * [The Serval Project](http://www.servalproject.org/)
 * [Jott Messenger](http://jott.com/)
-* [goTenna](http://www.gotenna.com/
+* [goTenna](http://www.gotenna.com/)
 * [Commotion](https://wiki.p2pfoundation.net/Commotion)
