@@ -18,7 +18,7 @@ This has several implications:
 
 * if peer is connected to a local network, it can't connect to anyone else (fortunately, the handshake algorithm takes this into account, see below)
 
-* if peer has created a group, it can't connect to any other peer (unfortunately; this would allow creating true mesh networks without any disconnections. It's caused by the way the route table is updated -- 192.168.49.x netmask, which is used by the p2p group, is placed as the first entry) but still can be connected to a local network
+* if peer has created a group, it can't connect to any other peer (unfortunately; this would allow creating true mesh networks without any disconnections. It's caused by the way the route table is updated -- 192.168.49.x netmask, which is used by the p2p group, is placed as the first entry effectively making all connection attempts to other peers just a localhost connection) but still can be connected to a local network
 
 * if two or more peers are connected to a local network, they can't connect to each other; there are three ways to work around this (*CPT* supports two of them in parallel but [it's not perfect](https://github.com/croconaut/cpt/issues/1)):
   * the peers still know about each other (via service discovery) so they know the IP addresses of each other
