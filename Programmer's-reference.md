@@ -10,3 +10,24 @@ Before looking at each function, let's summarise what *CPT* can do for you:
 * handling peer's trust -- you can decide from which peers you want to download big files, which peers to ignore (block) etc
 * handling data exchange based on connectivity conditions, i.e. not to send big files to the application server if you're only on a mobile data plan
 * using our *CPT Server* (the application server) as a middle man to deliver messages into other cities/countries where P2P doesn't stand a chance (and to invite your friends to use your app!)
+
+Official `javadoc` can be found [here](https://croconaut.github.io/cpt/) but it's so poorly documented that it's worth to mention at least basic stuff. I don't expect anyone wanting 100% covered docs right now, if someone interested, fill in [an issue](https://github.com/croconaut/cpt/issues).
+
+# Croco ID
+This is the basic term for nearly every part of *CPT*. Obviously, it stands for something as "Croconaut ID" and it serves as basic identification for every user. Trivia fact: it's your device's Wi-Fi Direct MAC address and yes, it should be changed to something else. There's a few advantages of using it, though:
+* you can tell which peer is nearby even if *CPT* is not installed because the MAC address is usually visible for other peers all the time
+* it's quite short and relatively unique
+* it can be used for all compatible devices (TVs, tables, phones, ...)
+* it speeds up the discovery/connection process in the case when a peer has all needed information and polls only for [the group owner flag](https://developer.android.com/reference/android/net/wifi/p2p/WifiP2pDevice.html#isGroupOwner()) which indicates that group is created and ready to accept connections
+* it's not [hidden on Android >= 6.0](https://developer.android.com/about/versions/marshmallow/android-6.0-changes.html#behavior-hardware-id)
+
+But most likely it's going to be replaced by an UUID or something like that. Right now, the client app using `CPT` is not supposed to know its own `Croco ID`, another deprecated "feature" which needs to be reworked.
+
+# Nearby peers
+This is easy. [CptReceiver.onNearbyPeers](https://croconaut.github.io/cpt/com/croconaut/cpt/ui/CptReceiver.html#onNearbyPeers-android.content.Context-java.util.ArrayList-) listener will give you a list of peer tuples (`Croco ID`, username) at least every 15s (if there are any). You shall use these `Croco ID`s as the recipient addresses. If you don't use P2P (`Link Layer`), you can still send an invitation via [Communication.inviteFriend](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#inviteFriend-android.content.Context-java.lang.String-java.lang.String-java.lang.String-android.net.Uri-java.lang.String-) using the traditional `ACTION_SEND` intent (the message may contain an app specific link that you can use to reveal your name and `Croco ID` to the other peer).
+
+# Messages
+# Attachments
+# Trust
+# CPT Server
+# Controlling *CPT*
