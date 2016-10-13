@@ -44,6 +44,10 @@ Like `OutgoingMessage` but it overwrites its previous version on the target devi
 Like `OutgoingPersistentMessage` but sent to every nearby peer (and via the Internet to some others, too -- like your trusted peers or the peers with which you've exchanged some data before).
 
 # Attachments
+Attachments can be used in all of the message types however if the message is a persistent one, there's a limit of 128 KB per message. Otherwise, presence of an attachment changes normal message to a local one. That means that the message wont be spread to anyone else except the recipient (imagine a 5 MB picture copying to every device nearby...) and the CPT Server (if enabled). P2P transfer is extremely fast, it's normal to get 5-6 MB/s between two devices.
+
+*CPT* notifies the user about every attachment which is currently uploaded or downloaded. Action which should be triggered after tapping on the notification is completely up to the developer of the client app.
+
 # Trust
 # CPT Server
 # Controlling *CPT*
