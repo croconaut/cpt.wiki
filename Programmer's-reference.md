@@ -32,7 +32,7 @@ You can send three kinds of messages:
 * persistent messages represented by [OutgoingPersistentMessage](https://croconaut.github.io/cpt/com/croconaut/cpt/data/OutgoingPersistentMessage.html)
 * broadcast messages represented by [OutgoingPersistentBroadcastMessage](https://croconaut.github.io/cpt/com/croconaut/cpt/data/OutgoingPersistentBroadcastMessage.html)
 
-You can specify whether you're interested in 'sent' or 'delivered' notifications, expiration time (in minutes), and the payload. Broadcast messages ignore the 'delivered' flag.
+You can specify whether you're interested in 'sent' or 'delivered' notifications, expiration time (in minutes), and the payload. Broadcast messages ignore the 'delivered' flag. The message instance shall be then passed into [Communication.newMessage](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#newMessage-android.content.Context-com.croconaut.cpt.data.OutgoingMessage-).
 
 ## OutgoingMessage
 This is the basic message. Usually you are happy just to send a text over the air but it can specify any custom `byte[]` array or `Serializable` class. Also you can add one or more attachments (specified by an `Uri`).
@@ -48,6 +48,19 @@ Attachments can be used in all of the message types however if the message is a 
 
 *CPT* notifies the user about every attachment which is currently uploaded or downloaded. Action which should be triggered after tapping on the notification is completely up to the developer of the client app.
 
+When creating attachments, you can use the following properties:
+* *Uri*: this is clear, it points to the file to transfer
+* *storage directory*: public directory name, one of the [Environment](https://developer.android.com/reference/android/os/Environment.html).DIRECTORY_* values. It specifies to which directory should be the file copied on the target device. In other words, the parameter you would use for [Environment.getExternalStoragePublicDirectory](https://developer.android.com/reference/android/os/Environment.html#getExternalStoragePublicDirectory(java.lang.String)). If null, the internal files directory for given app is used.
+* *wifi only flag*: if set to true, the attachment will be uploaded only in case of being connected to a Wi-Fi network (that includes P2P connection as well). Can be changed later.
+
+**TODO: request/cancel attachments**
+
 # Trust
+*CPT* can manage the peers your device communicates with. By default, every connectable device is considered as an equally good peer. No attachment is downloaded or uploaded automatically. Using [Communication.changeUserTrustLevel](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#changeUserTrustLevel-android.content.Context-java.lang.String-int-) you can change that. For every peer you can define one of the following trust levels:
+* [Communication.USER_TRUST_LEVEL_BLOCKED](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#USER_TRUST_LEVEL_BLOCKED): block (and ignore) given peer. Your device wont connect nor exchange data with this peer, even if it has messages for you. You won't see it in the nearby list either.
+* [Communication.USER_TRUST_LEVEL_NORMAL](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#USER_TRUST_LEVEL_NORMAL): reset to default (if blocked, unblock)
+* [Communication.USER_TRUST_LEVEL_TRUSTED](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#USER_TRUST_LEVEL_TRUSTED): given peer is trusted, i.e. if it has an attachment for you, it's directly downloaded, not requiring any confirmation. Also, all broadcast messages from this peer will be sent to your device.
+* [Communication.USER_TRUST_LEVEL_TRUSTED_ON_WIFI](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#USER_TRUST_LEVEL_TRUSTED_ON_WIFI): same as `USER_TRUST_LEVEL_TRUSTED` but applies to Wi-Fi connections only (i.e. the attachments are downloaded only when connected to an Wi-Fi network or P2P).
+
 # CPT Server
 # Controlling *CPT*
