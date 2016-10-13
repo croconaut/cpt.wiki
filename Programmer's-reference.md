@@ -27,6 +27,22 @@ But most likely it's going to be replaced by an UUID or something like that. Rig
 This is easy. [CptReceiver.onNearbyPeers](https://croconaut.github.io/cpt/com/croconaut/cpt/ui/CptReceiver.html#onNearbyPeers-android.content.Context-java.util.ArrayList-) listener will give you a list of peer tuples (`Croco ID`, username) at least every 15s (if there are any). You shall use these `Croco ID`s as the recipient addresses. If you don't use P2P (`Link Layer`), you can still send an invitation via [Communication.inviteFriend](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#inviteFriend-android.content.Context-java.lang.String-java.lang.String-java.lang.String-android.net.Uri-java.lang.String-) using the traditional `ACTION_SEND` intent (the message may contain an app specific link that you can use to reveal your name and `Croco ID` to the other peer).
 
 # Messages
+You can send three kinds of messages:
+* normal messages with or without attachments represented by [OutgoingMessage](https://croconaut.github.io/cpt/com/croconaut/cpt/data/OutgoingMessage.html)
+* persistent messages represented by [OutgoingPersistentMessage](https://croconaut.github.io/cpt/com/croconaut/cpt/data/OutgoingPersistentMessage.html)
+* broadcast messages represented by [OutgoingPersistentBroadcastMessage](https://croconaut.github.io/cpt/com/croconaut/cpt/data/OutgoingPersistentBroadcastMessage.html)
+
+You can specify whether you're interested in 'sent' or 'delivered' notifications, expiration time (in minutes), and the payload. Broadcast messages ignore the 'delivered' flag.
+
+## OutgoingMessage
+This is the basic message. Usually you are happy just to send a text over the air but it can specify any custom `byte[]` array or `Serializable` class. Also you can add one or more attachments (specified by an `Uri`).
+
+## OutgoingPersistentMessage
+Like `OutgoingMessage` but it overwrites its previous version on the target device. Every persistent message has its own ID (unique within the client app) used to identify it, so if a persistent message with newer creation date is received, this ID is used to determine what should be replaced.
+
+## OutgoingPersistentBroadcastMessage
+Like `OutgoingPersistentMessage` but sent to every nearby peer (and via the Internet to some others, too -- like your trusted peers or the peers with which you've exchanged some data before).
+
 # Attachments
 # Trust
 # CPT Server
