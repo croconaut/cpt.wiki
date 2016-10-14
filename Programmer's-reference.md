@@ -88,6 +88,12 @@ Full featured (and locally stored) attachment.
 * [Communication.USER_TRUST_LEVEL_TRUSTED_ON_WIFI](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#USER_TRUST_LEVEL_TRUSTED_ON_WIFI): same as `USER_TRUST_LEVEL_TRUSTED` but applies to Wi-Fi connections only (i.e. the attachments are downloaded only when connected to an Wi-Fi network or P2P).
 
 # CPT Server
+[CPT Server](https://github.com/croconaut/cpt-server) is a quick hack to make the client apps much more useful. Before that you had to personally meet with everyone you wanted to chat with and rely on a strong mesh network to deliver messages even across single city. Right now you can write something on one device, use other device as a carrier and wait until the other one gets connected to the Internet and hopefully delivers the message from the first device to its recipient.
+
+*CPT Server* basically does:
+* receiving *all* messages from the device (incl. attachments)
+* sending recipient's messages to the device
+* sending broadcasts and messages for the devices which are in recipient's so called "community" (i.e. the server has an information that there was a **P2P** communication between those devices)
 
 # Controlling *CPT*
 "Controlling" means telling *CPT* how to operate. [CptController](https://croconaut.github.io/cpt/com/croconaut/cpt/ui/CptController.html) class is exactly for that although it should be unified with `Communication`'s methods in the future. Basically you can:
