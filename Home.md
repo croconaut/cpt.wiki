@@ -1,15 +1,15 @@
 Welcome to the CPT wiki! Here you will find some information about our P2P stack.
 
-[[What is CPT]]
+1. [[What is CPT]]
 
-[[How does CPT work?]]
+1. [[How does CPT work?]]
 
-[[High level description]]
+1. [[High level description]]
 
-[[Programmer's reference]]
+1. [[Programmer's reference]]
 
-[[Known limitations]]
+1. [[Known limitations]]
 
-[[Future plans]]
+1. [[Future plans]]
 
-[[Other P2P stacks]]
+1. [[Other P2P stacks]]
