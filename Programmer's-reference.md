@@ -35,13 +35,18 @@ You can send three kinds of messages:
 You can specify whether you're interested in 'sent' or 'delivered' notifications, expiration time (in minutes), and the payload. Broadcast messages ignore the 'delivered' flag. The message instance shall be then passed into [Communication.newMessage](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#newMessage-android.content.Context-com.croconaut.cpt.data.OutgoingMessage-).
 
 ## OutgoingMessage
-This is the basic message. Usually you are happy just to send a text over the air but it can specify any custom `byte[]` array or `Serializable` class. Also you can add one or more attachments (specified by an `Uri`).
+This is the basic message. Usually you are happy just to send a text over the air but it can specify any custom `Serializable` class. Also you can add one or more attachments (specified by an `Uri`).
 
 ## OutgoingPersistentMessage
 Like `OutgoingMessage` but it overwrites its previous version on the target device. Every persistent message has its own ID (unique within the client app) used to identify it, so if a persistent message with newer creation date is received, this ID is used to determine what should be replaced.
 
 ## OutgoingPersistentBroadcastMessage
 Like `OutgoingPersistentMessage` but sent to every nearby peer (and via the Internet to some others, too -- like your trusted peers or the peers with which you've exchanged some data before).
+
+On the other hand, you will receive only one type of message:
+
+## [IncomingMessage](https://croconaut.github.io/cpt/com/croconaut/cpt/data/IncomingMessage.html)
+From its payload you can access the `Serializable` client app specific payload as well as the attachments.
 
 # Attachments
 Attachments can be used in all of the message types however if the message is a persistent one, there's a limit of 128 KB per message. Otherwise, presence of an attachment changes normal message to a local one. That means that the message wont be spread to anyone else except the recipient (imagine a 5 MB picture copying to every device nearby...) and the CPT Server (if enabled). P2P transfer is extremely fast, it's normal to get 5-6 MB/s between two devices.
@@ -53,7 +58,27 @@ When creating attachments, you can use the following properties:
 * *storage directory*: public directory name, one of the [Environment](https://developer.android.com/reference/android/os/Environment.html).DIRECTORY_* values. It specifies to which directory should be the file copied on the target device. In other words, the parameter you would use for [Environment.getExternalStoragePublicDirectory](https://developer.android.com/reference/android/os/Environment.html#getExternalStoragePublicDirectory(java.lang.String)). If null, the internal files directory for given app is used.
 * *wifi only flag*: if set to true, the attachment will be uploaded only in case of being connected to a Wi-Fi network (that includes P2P connection as well). Can be changed later.
 
-**TODO: request/cancel attachments**
+When looking at the `javadoc` you might notice there's plenty of attachment-related classes and functions. Again, a sign of bad API but also it means that *CPT* is quite flexible in fulfilling any needs the client app might have.
+
+## [MessageAttachment](https://croconaut.github.io/cpt/com/croconaut/cpt/data/MessageAttachment.html)
+The interface for every attachment instance. It offers basic properties about each attachment. Please note that [MessageAttachment.getUri](https://croconaut.github.io/cpt/com/croconaut/cpt/data/MessageAttachment.html#getUri--) isn't available in all cases -- it's the `Uri` of the attachment stored on the device so if it's an attachment *preview*, you can't ask for it (more on this later). It's essential that the client app always use something like this when handing incoming messages with one or more attachments:
+
+    if (attachment instanceof DownloadedAttachmentPreview) {
+        ...
+    } else if (attachment instanceof DownloadedAttachment) {
+        ...
+    } else {
+        ...
+    }
+
+## [LocalAttachment](https://croconaut.github.io/cpt/com/croconaut/cpt/data/LocalAttachment.html)
+This class is used as an input for [OutgoingPayload.addAttachment](https://croconaut.github.io/cpt/com/croconaut/cpt/data/OutgoingPayload.html#addAttachment-com.croconaut.cpt.data.LocalAttachment-). You must specify its source `Uri` and optionally the destination storage directory and the Wi-Fi flag.
+
+## [DownloadedAttachmentPreview](https://croconaut.github.io/cpt/com/croconaut/cpt/data/DownloadedAttachmentPreview.html)
+By default, attachments are not directly uploaded / downloaded to another peers. *CPT* calls so called previews -- they offer a glimpse of what the final file is like to the recipient.
+
+## [DownloadedAttachment](https://croconaut.github.io/cpt/com/croconaut/cpt/data/DownloadedAttachment.html)
+Full featured (and locally stored) attachment.
 
 # Trust
 *CPT* can manage the peers your device communicates with. By default, every connectable device is considered as an equally good peer. No attachment is downloaded or uploaded automatically. Using [Communication.changeUserTrustLevel](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#changeUserTrustLevel-android.content.Context-java.lang.String-int-) you can change that. For every peer you can define one of the following trust levels:
