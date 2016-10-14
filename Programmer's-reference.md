@@ -72,7 +72,7 @@ The interface for every attachment instance. It offers basic properties about ea
     }
 
 ## [LocalAttachment](https://croconaut.github.io/cpt/com/croconaut/cpt/data/LocalAttachment.html)
-This class is used as an input for [OutgoingPayload.addAttachment](https://croconaut.github.io/cpt/com/croconaut/cpt/data/OutgoingPayload.html#addAttachment-com.croconaut.cpt.data.LocalAttachment-). You must specify its source `Uri` and optionally the destination storage directory and the Wi-Fi flag.
+This class is used as an input for [OutgoingPayload.addAttachment](https://croconaut.github.io/cpt/com/croconaut/cpt/data/OutgoingPayload.html#addAttachment-com.croconaut.cpt.data.LocalAttachment-). You must specify its source `Uri` and optionally the destination storage directory and the Wi-Fi flag. As soon as the attachment is processed by *CPT*, you'll get a notification via [CptReceiver.onMessageAttachmentDownloadConfirmed](https://croconaut.github.io/cpt/com/croconaut/cpt/ui/CptReceiver.html#onMessageAttachmentDownloadConfirmed-android.content.Context-long-java.lang.String-java.lang.String-java.lang.String-)
 
 ## [DownloadedAttachmentPreview](https://croconaut.github.io/cpt/com/croconaut/cpt/data/DownloadedAttachmentPreview.html)
 By default, attachments are not directly uploaded / downloaded to another peers. *CPT* calls so called previews -- they offer a glimpse of what the final file is like to the recipient.
@@ -88,4 +88,16 @@ Full featured (and locally stored) attachment.
 * [Communication.USER_TRUST_LEVEL_TRUSTED_ON_WIFI](https://croconaut.github.io/cpt/com/croconaut/cpt/data/Communication.html#USER_TRUST_LEVEL_TRUSTED_ON_WIFI): same as `USER_TRUST_LEVEL_TRUSTED` but applies to Wi-Fi connections only (i.e. the attachments are downloaded only when connected to an Wi-Fi network or P2P).
 
 # CPT Server
+
 # Controlling *CPT*
+"Controlling" means telling *CPT* how to operate. [CptController](https://croconaut.github.io/cpt/com/croconaut/cpt/ui/CptController.html) class is exactly for that although it should be unified with `Communication`'s methods in the future. Basically you can:
+* get/set whether to use *CPT Server* as a middle man
+* get/set whether to publish your name and GPS coordinates so other can see the route the message has travelled
+* check whether the *CPT* is allowed to change the sleep policy and battery optimisations
+* get (and possibly set) the sleep policy
+* get (and possible set) the battery optimisations
+* get/set and check whether is recommended the dim screen workaround
+* get an intent for opening Wi-Fi settings (if *CPT* can't set the sleep policy and battery optimisations directly)
+* and most importantly, set the *CPT* mode of operation: disabled (`Link Layer` off, no P2P  possible), background (`Link Layer` active only when screen is off) and foreground (`Link Layer` active until switched off)
+
+All settings are persistent.
