@@ -94,6 +94,7 @@ Full featured (and locally stored) attachment.
 * receiving *all* messages from the device (incl. attachments)
 * sending recipient's messages to the device
 * sending broadcasts and messages for the devices which are in recipient's so called "community" (i.e. the server has an information that there was a **P2P** communication between those devices)
+* sending broadcasts from the trusted peers for given recipient
 
 # Controlling *CPT*
 "Controlling" means telling *CPT* how to operate. [CptController](https://croconaut.github.io/cpt/com/croconaut/cpt/ui/CptController.html) class is exactly for that although it should be unified with `Communication`'s methods in the future. Basically you can:
