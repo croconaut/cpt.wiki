@@ -5,3 +5,4 @@ Here's the list of other peer to peer technologies and/or apps available. You'll
 * [Jott Messenger](http://jott.com/)
 * [goTenna](http://www.gotenna.com/)
 * [Commotion](https://wiki.p2pfoundation.net/Commotion)
+* [AllJoyn](https://allseenalliance.org/framework/)
