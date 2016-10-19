@@ -3,6 +3,7 @@ There's so much to do and improve but so little time (and energy, after all thos
 High level ideas (more architecture oriented):
 * Multi-application support (so more than one app per device can be linked with *CPT*)
 * Encryption and authentication (using [Off-the-Record Messaging](https://en.wikipedia.org/wiki/Off-the-Record_Messaging) and [Socialist millionaire Problem](https://en.wikipedia.org/wiki/Socialist_millionaires) ... nearly done!), SSL/HTTPS for communication with the application server
+* Persistent connections -- so one device could stream audio/video to others (this is actually very trivial to implement...)
 * Transition to [Firebase](https://firebase.google.com/) and scrap off the whole SQLite nonsense
 * Research into Bluetooth LE, rooted devices, ...
 
