@@ -4,6 +4,8 @@ Welcome to the CPT wiki! Here you will find some information about our P2P stack
 
 [[How does CPT work?]]
 
+[[CPT notification codes]]
+
 [[High level description]]
 
 [[Programmer's reference]]
