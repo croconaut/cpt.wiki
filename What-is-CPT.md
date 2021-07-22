@@ -12,4 +12,4 @@ However, while observing one failure after another, I ([Miro Kropacek](https://g
 
 Initially, *CPT* was planned as a standalone app which will be used by other P2P-enabled apps as a kind of coordinator ("postman") but this brought many problems, mainly with security and sharing. Also, from user experience perspective, we verified it's very hard to convince the average mobile phone user to download *another* app (because it looked like a scam attempt). So in the end, *CPT* is a library. Currently it doesn't support multi-app usage (yet) but it's doable (in much better way as with a separate app).
 
-Right now, *CPT* is closed source, free to use for any non-commercial project. See [WiFON-mini](https://github.com/croconaut/wifon-mini) as an example of use. It's not impossible that we will release it as open source, to make it possible to merge with apps like [Signal](https://whispersystems.org/) or help out with similarly aimed projects.
+Since some time, *CPT* is open source, released under the terms of the GNU General Public License v3.0. See [WiFON-mini](https://github.com/croconaut/wifon-mini) as an example of use.
